@@ -58,15 +58,27 @@ int main(int argc, char **argv)
                         break;
                 case '[':
                         if (Tape[tapePointer] == 0) {
-                                while (source.word[dataPointer] != ']') {
+                                int nest = 1;
+                                while (nest != 0) {
                                         dataPointer++;
+                                        if (source.word[dataPointer] == ']') {
+                                                nest--;
+                                        } else if (source.word[dataPointer] == '[') {
+                                                nest++;
+                                        }
                                 }
                         }
                         break;
                 case ']':
                         if (Tape[tapePointer] != 0) {
-                                while (source.word[dataPointer] != '[') {
+                                int nest = 1;
+                                while (nest > 0) {
                                         dataPointer--;
+                                        if (source.word[dataPointer] == '[') {
+                                                nest--;
+                                        } else if (source.word[dataPointer] == ']') {
+                                                nest++;
+                                        }
                                 }
                         }
                         break;
